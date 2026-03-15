@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>準備中 | 三和鍍金工業株式会社</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400&family=Bebas+Neue&family=Oswald:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#1a6650;--g2:#124d3c;--gbright:#2aaa84;
+  --gmd:#a8d4c5;--glt:#e6f2ee;
+  --navy:#0d1e27;--navy2:#152030;
+  --t3:#7a9198;--t5:#dde8eb;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Noto Sans JP',sans-serif;
+  background:var(--navy);
+  color:#fff;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  min-height:100vh;
+  overflow:hidden;
+  position:relative;
+}
+
+/* 背景グリッド */
+body::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(168,212,197,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,212,197,.03) 1px,transparent 1px);
+  background-size:56px 56px;
+  pointer-events:none;
+}
+
+/* 背景写真うっすら */
+body::after{
+  content:'';position:absolute;inset:0;
+  background-image:url('https://sanwa-3.co.jp/files/libs/882/pw/202403231451553749.JPG?1711173115');
+  background-size:cover;background-position:center;
+  opacity:.06;
+  pointer-events:none;
+}
+
+/* ロゴ */
+.logo{
+  position:absolute;top:32px;left:5vw;
+  display:flex;align-items:center;gap:14px;
+  text-decoration:none;
+  opacity:0;animation:up .8s ease .1s forwards;
+}
+.logo img{
+  height:48px;width:auto;
+  filter:brightness(0) invert(1);opacity:.6;
+}
+.logo-name{
+  font-family:'Noto Serif JP',serif;font-weight:700;
+  font-size:13px;color:rgba(255,255,255,.5);letter-spacing:.06em;
+}
+
+/* メインコンテンツ */
+.wrap{
+  position:relative;z-index:1;
+  text-align:center;
+  padding:40px 5vw;
+  max-width:640px;
+}
+
+.badge{
+  font-family:'Oswald',sans-serif;font-weight:300;
+  font-size:9px;letter-spacing:.6em;color:var(--gmd);
+  text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:12px;
+  margin-bottom:32px;
+  opacity:0;animation:up .8s ease .2s forwards;
+}
+.badge::before,.badge::after{
+  content:'';width:24px;height:1px;
+  background:linear-gradient(to right,transparent,var(--gmd));
+}
+.badge::after{background:linear-gradient(to left,transparent,var(--gmd));}
+
+.num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(100px,20vw,180px);
+  line-height:1;letter-spacing:-.02em;
+  color:rgba(255,255,255,.04);
+  position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-55%);
+  pointer-events:none;user-select:none;
+  white-space:nowrap;
+}
+
+h1{
+  font-family:'Noto Serif JP',serif;font-weight:700;
+  font-size:clamp(26px,4vw,44px);
+  line-height:1.4;letter-spacing:.06em;
+  color:#fff;margin-bottom:16px;
+  opacity:0;animation:up .9s ease .35s forwards;
+}
+h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--gmd),var(--gbright));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.sub{
+  font-size:14px;color:rgba(255,255,255,.45);
+  line-height:2;margin-bottom:52px;
+  opacity:0;animation:up .9s ease .5s forwards;
+}
+
+/* CTAボタン群 */
+.btns{
+  display:flex;flex-direction:column;gap:12px;align-items:center;
+  opacity:0;animation:up .9s ease .65s forwards;
+}
+.btn-back{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(160deg,var(--g2),var(--gbright) 60%,var(--g));
+  background-size:200% 200%;
+  color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;
+  padding:16px 40px;
+  box-shadow:0 3px 0 var(--g2),0 8px 28px rgba(26,102,80,.5);
+  text-decoration:none;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.btn-back::after{
+  content:'';position:absolute;left:-100%;top:0;
+  width:60%;height:100%;
+  background:linear-gradient(to right,transparent,rgba(255,255,255,.12),transparent);
+  transition:left .5s;
+}
+.btn-back:hover{transform:translateY(-2px);background-position:100% 100%;box-shadow:0 2px 0 var(--g2),0 12px 36px rgba(26,102,80,.6);}
+.btn-back:hover::after{left:120%;}
+.btn-back span{font-size:16px;transition:transform .25s;}
+.btn-back:hover span{transform:translateX(-4px);}
+
+.tel-link{
+  display:inline-flex;align-items:center;gap:10px;
+  color:rgba(255,255,255,.35);font-size:12px;letter-spacing:.06em;
+  text-decoration:none;transition:color .2s;
+  font-family:'Oswald',sans-serif;font-weight:300;
+}
+.tel-link:hover{color:rgba(255,255,255,.7);}
+.tel-link i{font-style:normal;color:var(--gmd);}
+
+/* ボトムライン */
+.bottom{
+  position:absolute;bottom:28px;
+  font-family:'Oswald',sans-serif;font-weight:200;
+  font-size:10px;letter-spacing:.28em;color:rgba(255,255,255,.15);
+  opacity:0;animation:up .8s ease .8s forwards;
+}
+
+@keyframes up{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+@media(max-width:480px){
+  .logo img{height:36px;}
+  .btns{width:100%;}
+  .btn-back{width:100%;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ロゴ -->
+<a href="index.html" class="logo">
+  <img src="https://sanwa-3.co.jp/files/libs/562/202310181048352806.jpg?1697593715" alt="三和鍍金工業株式会社">
+  <span class="logo-name">三和鍍金工業株式会社</span>
+</a>
+
+<div class="num">準備中</div>
+
+<div class="wrap">
+  <p class="badge">Under Construction</p>
+
+  <h1>このページは<br><em>準備中</em>です</h1>
+  <p class="sub">
+    現在Webサイトをリニューアル制作中です。<br>
+    ご不便をおかけいたします。<br>
+    お急ぎの場合はお電話またはメールにてお問い合わせください。
+  </p>
+
+  <div class="btns">
+    <a href="javascript:history.back()" class="btn-back">
+      <span>←</span> トップページに戻る
+    </a>
+    <a href="tel:0669715833" class="tel-link">
+      <i>☎</i> 06-6971-5833　平日 8:00〜16:45
+    </a>
+  </div>
+</div>
+
+<div class="bottom">© 2026 Sanwa Plating Industry Co., Ltd.</div>
+
+</body>
+</html>
